@@ -1,6 +1,6 @@
 ### mssql-ct-sync-service 어드민 API
 ### 변수 설정
-@baseUrl = http://localhost:8500
+@baseUrl = http://localhost:8600
 @adminToken = MkE1M0FGNjAtQUQ5Qi00QzBBLTk2RTQtQjk1MDIxM0U2QkI1
 
 ###
