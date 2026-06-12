@@ -1,0 +1,64 @@
+### mssql-ct-sync-service 어드민 API
+### 변수 설정
+@baseUrl = http://localhost:8500
+@adminToken = MkE1M0FGNjAtQUQ5Qi00QzBBLTk2RTQtQjk1MDIxM0U2QkI1
+
+###
+### 1. 동기화 상태 전체 조회 (ct_sync_control)
+GET {{baseUrl}}/admin/sync/status
+Authorization: Bearer {{adminToken}}
+
+###
+### 2. 현재 베이스라인 실행 중인 테이블 조회
+GET {{baseUrl}}/admin/baseline/status
+Authorization: Bearer {{adminToken}}
+
+###
+### 3. 베이스라인 실행 — 일반 테이블
+POST {{baseUrl}}/admin/baseline/LabRegInfo
+Authorization: Bearer {{adminToken}}
+
+###
+### 4. 베이스라인 실행 — 대형 CopyManager 테이블
+POST {{baseUrl}}/admin/baseline/LabRegResult
+Authorization: Bearer {{adminToken}}
+
+###
+### 5. 베이스라인 실행 — LabTransTotalCustomData
+POST {{baseUrl}}/admin/baseline/LabTransTotalCustomData
+Authorization: Bearer {{adminToken}}
+
+###
+### 6. 베이스라인 실행 — LabRegFile (멀티타겟)
+POST {{baseUrl}}/admin/baseline/LabRegFile
+Authorization: Bearer {{adminToken}}
+
+###
+### 7. 베이스라인 실행 — LabRegOrder
+POST {{baseUrl}}/admin/baseline/LabRegOrder
+Authorization: Bearer {{adminToken}}
+
+###
+### 8. 베이스라인 실행 — LabRegSample
+POST {{baseUrl}}/admin/baseline/LabRegSample
+Authorization: Bearer {{adminToken}}
+
+###
+### 9. 베이스라인 실행 — LabRegTest
+POST {{baseUrl}}/admin/baseline/LabRegTest
+Authorization: Bearer {{adminToken}}
+
+###
+### 10. 베이스라인 실행 — LabTestCode (팬아웃 4핸들러)
+POST {{baseUrl}}/admin/baseline/LabTestCode
+Authorization: Bearer {{adminToken}}
+
+###
+### 11. 베이스라인 실행 — GeneDataResult
+POST {{baseUrl}}/admin/baseline/GeneDataResult
+Authorization: Bearer {{adminToken}}
+
+###
+### [토큰 오류 테스트] 401 기대
+POST {{baseUrl}}/admin/baseline/LabRegInfo
+Authorization: Bearer wrong-token

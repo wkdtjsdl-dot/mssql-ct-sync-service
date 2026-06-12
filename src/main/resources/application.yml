@@ -1,0 +1,27 @@
+server:
+  port: 8500
+
+spring:
+  application:
+    name: mssql-ct-sync-service
+  config:
+    import: "optional:configserver:${CONFIG_SERVER:}"
+
+sync:
+  polling-interval-ms: 30000   # fixedDelay(ms), 운영 조정 가능
+
+admin:
+  token: "MkE1M0FGNjAtQUQ5Qi00QzBBLTk2RTQtQjk1MDIxM0U2QkI1"
+
+datasource:
+  databases:
+    pg:
+      master:
+        url: r2dbc:postgresql://${MASTER_DB_ENDPOINT}/${DB_NAME}
+        username: ${DB_USERNAME}
+        password: ${DB_PASSWORD}
+    mssql:
+      master:
+        url: "jdbc:sqlserver://172.19.208.202:14032;databaseName=LC32_GCGENOME;encrypt=false;trustServerCertificate=true"
+        username: sa
+        password: "pmc1004!"
